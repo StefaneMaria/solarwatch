@@ -1,5 +1,6 @@
 package com.maximussolar.solarwatch.entity;
 
+import com.maximussolar.solarwatch.entity.enums.PlantStatus;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -24,9 +25,9 @@ public class MonitoringRecord {
     @Column(nullable = false)
     private LocalDate date;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(nullable = false)
-//    private PlantStatus status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PlantStatus status;
 
     @Setter
     @Column(name = "daily_generation_kwh", nullable = false)
@@ -49,8 +50,17 @@ public class MonitoringRecord {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-//    public boolean hasIssue() {
-//        return this.status == PlantStatus.ALERT || this.status == PlantStatus.OFFLINE;
-//    }
+    public MonitoringRecord(LocalDate date, PlantStatus status, Double dailyGenerationKwh, String notes, Boolean rainyDay, PowerPlant powerPlant) {
+        this.date = date;
+        this.status = status;
+        this.dailyGenerationKwh = dailyGenerationKwh;
+        this.notes = notes;
+        this.rainyDay = rainyDay;
+        this.powerPlant = powerPlant;
+    }
+
+    public boolean hasIssue() {
+        return this.status == PlantStatus.ALERT || this.status == PlantStatus.OFFLINE;
+    }
 
 }

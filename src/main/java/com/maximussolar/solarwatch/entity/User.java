@@ -1,5 +1,6 @@
 package com.maximussolar.solarwatch.entity;
 
+import com.maximussolar.solarwatch.entity.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -31,8 +32,8 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    //@Enumerated(EnumType.STRING)
-    //private UserRole role;
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
 
     @Setter
     @Column(nullable = false)
@@ -41,4 +42,12 @@ public class User {
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    public User(String name, String mail, String password, UserRole role, Boolean active) {
+        this.name = name;
+        this.mail = mail;
+        this.password = password;
+        this.role = role;
+        this.active = active;
+    }
 }

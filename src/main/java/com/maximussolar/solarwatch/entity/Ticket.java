@@ -1,5 +1,6 @@
 package com.maximussolar.solarwatch.entity;
 
+import com.maximussolar.solarwatch.entity.enums.TicketType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -19,9 +20,9 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(nullable = false)
-//    private TicketType type;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TicketType type;
 
     @Setter
     @Column(name = "date_time", nullable = false)
@@ -49,7 +50,8 @@ public class Ticket {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    public Ticket(LocalDateTime dateTime, String reason, String resolution, PowerPlant powerPlant, User registeredBy) {
+    public Ticket(TicketType type, LocalDateTime dateTime, String reason, String resolution, PowerPlant powerPlant, User registeredBy) {
+        this.type = type;
         this.dateTime = dateTime;
         this.reason = reason;
         this.resolution = resolution;
